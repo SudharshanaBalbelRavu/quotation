@@ -3,472 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exclusive Quotation (with GST)</title>
+<title>Quotation (with GST)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#000; --page:#050505; --ink:#ece8e1; --muted:#8e877c; --faint:#2a2723;
-    --gold:#c9a96e; --gold-2:#e6cf9f; --line:rgba(201,169,110,.35);
-    --serif:"Cormorant Garamond", "Times New Roman", serif;
-    --sans:"Inter", "Helvetica Neue", Arial, sans-serif;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:#141414;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0;background:#1a1a1a;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
 
-  /* ---------- Toolbar ---------- */
-  .toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-    padding:10px 16px;background:#1d1d1d;border-bottom:1px solid #2c2c2c;font-size:13px}
-  .tb-title{font-family:var(--serif);font-size:19px;color:var(--gold-2);margin-right:auto;letter-spacing:.5px}
-  .toolbar button,.toolbar select,.toolbar input{font:inherit;color:#eee;background:#2a2a2a;border:1px solid #3a3a3a;
-    border-radius:6px;padding:7px 11px;cursor:pointer}
-  .toolbar input[type=number]{width:58px;cursor:text}
-  .toolbar button:hover{border-color:var(--gold)}
-  .toolbar .primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+  /* Toolbar */
+  .toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#262626;border-bottom:1px solid #333;font-size:14px}
+  .tb-title{font-weight:500;margin-right:auto;color:#ddd}
+  .toolbar button,.toolbar input{font:inherit;color:#eee;background:#333;border:1px solid #444;border-radius:6px;padding:8px 12px;cursor:pointer}
+  .toolbar input{width:64px;cursor:text}
   .toolbar label{display:flex;align-items:center;gap:6px;color:#bbb}
-  .tip{max-width:210mm;margin:14px auto 40px;color:#8a8a8a;font-size:12.5px;line-height:1.6;padding:0 6px}
-  .tip b{color:#bbb}
+  .toolbar .primary{background:#fff;color:#000;border-color:#fff;font-weight:500}
+  .toolbar button:disabled{opacity:.6}
+  .tip{max-width:794px;margin:14px auto 40px;color:#999;font-size:13px;line-height:1.6;padding:0 10px}
+  .tip b{color:#ccc}
 
-  /* ---------- Sheet ---------- */
-  #sheet{width:210mm;min-height:297mm;margin:24px auto 0;background:var(--page);padding:16mm 16mm 14mm;
-    position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6);
-    -webkit-box-decoration-break:clone;box-decoration-break:clone}
-  #sheet::before{content:"";position:absolute;inset:6mm;border:1px solid var(--line);pointer-events:none}
+  /* The quotation page: same look as the original quotes */
+  #wrap{padding:20px 0 0}
+  #sheet{width:794px;min-height:1123px;margin:0 auto;background:#000;padding:34px 35px 40px;color:#fff}
+  #sheet p{margin:0}
+  .t{font-size:49.5px;font-weight:500;line-height:1.36;margin:4px 0 52px}
+  .h,.b,.r,.il{font-size:32.5px;line-height:1.3}
+  .h,.b{font-weight:500}
+  .r{font-weight:400;color:#f2f2f2;white-space:pre-line}
+  .h .u{border-bottom:2px solid #fff;padding-bottom:0;display:inline-block;line-height:1.05}
+  .sec{margin-bottom:44px}
+  .item+.item{margin-top:30px}
+  .inc{margin-top:40px}
+  .inc ul{margin:2px 0 0;padding:0 0 0 58px;list-style:none}
+  .inc li{font-size:32.5px;line-height:1.3;font-style:italic;color:#f2f2f2;position:relative}
+  .inc li::before{content:'';position:absolute;left:-40px;top:.5em;width:10px;height:10px;border-radius:50%;background:#fff}
+  .tot{margin-top:200px}
+  .tot .r{white-space:normal}
+  .note{font-size:26px;font-weight:500;margin-top:8px}
 
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .logo{max-height:52px;max-width:120px;object-fit:contain}
-  .brand-name{display:block;font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:6px;color:var(--gold-2);line-height:1}
-  .brand-tag{display:block;margin-top:6px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-  .meta{text-align:right}
-  .eyebrow{font-size:9.5px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-  .meta dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 12px;font-size:11px}
-  .meta dt{color:var(--muted)}
-  .meta dd{margin:0;color:var(--ink);min-width:70px}
+  /* Editing helpers (never shown in the PDF or image) */
+  .ed{outline:none}
+  .editing .ed{outline:1px dashed transparent;outline-offset:3px;border-radius:2px;min-width:24px;display:inline-block;cursor:text}
+  .editing .ed:hover{outline-color:#666}
+  .editing .ed:focus{outline:1px solid #aaa;background:rgba(255,255,255,.06)}
+  .editing .ed:empty::before{content:attr(data-ph);color:#666;font-style:italic;font-weight:400}
+  .editing .r .ed{display:block}
+  .hint{font-size:15px;color:#777;font-weight:400;margin-left:8px}
+  .ctl{font:500 14px Roboto,Arial,sans-serif;color:#bbb;background:transparent;border:1px dashed #555;border-radius:5px;padding:6px 10px;cursor:pointer;margin:10px 8px 0 0}
+  .ctl:hover{color:#fff;border-color:#999}
+  .x{border:none;background:none;color:#a66;cursor:pointer;font-size:20px;padding:0 6px;vertical-align:middle}
+  body:not(.editing) .ctl, body:not(.editing) .x, body:not(.editing) .hint{display:none}
 
-  .rule{height:1px;margin:18px 0 16px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-
-  .client{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;font-size:12.5px}
-  .lbl{display:block;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-
-  .title{margin:26px 0 24px;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1;color:#fff}
-  .title .veh{display:block}
-  .title .sub{display:block;font-style:italic;font-weight:500;color:var(--gold);font-size:30px;margin-top:2px}
-
-  .section{margin-bottom:20px}
-  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-  .sec-title{font-size:10.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:nowrap}
-  .sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
-
-  .item{border:1px solid var(--faint);background:linear-gradient(180deg,#0c0b0a,#070707);padding:14px 16px;margin-bottom:10px;
-    break-inside:avoid;page-break-inside:avoid;position:relative}
-  .item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-  .item-name{font-family:var(--serif);font-size:22px;font-weight:600;color:#fff;line-height:1.2}
-  .prices{text-align:right;white-space:nowrap}
-  .mrp{font-size:11.5px;color:var(--muted);text-decoration:line-through;margin-bottom:2px}
-  .mrp .lbl-sm{text-decoration:none;display:inline-block;margin-right:6px}
-  .price{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold-2);line-height:1.1}
-  .lbl-sm{font-family:var(--sans);font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:400}
-  .price .lbl-sm{display:block;color:var(--gold);margin-bottom:2px}
-  .item.nostrike .mrp{display:none}
-  .details{margin-top:8px;font-size:12px;line-height:1.7;color:#cfc9bf;white-space:pre-line}
-  .incl{margin-top:10px;padding-top:10px;border-top:1px dashed var(--faint)}
-  .incl-lbl{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-  .incl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
-  .incl li{font-size:12px;font-style:italic;color:var(--ink);display:flex;align-items:center;gap:7px}
-  .incl li::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold);flex:none}
-
-  .summary{margin-top:22px;margin-left:auto;width:62%;border-top:1px solid var(--gold);padding-top:12px;break-inside:avoid}
-  .row{display:flex;justify-content:space-between;font-size:12px;color:#cfc9bf;padding:3px 0}
-  .row .strike{text-decoration:line-through;color:var(--muted)}
-  .row.save span:last-child{color:var(--gold-2)}
-  .grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding:12px 14px;
-    background:linear-gradient(90deg,rgba(201,169,110,.14),rgba(201,169,110,.04));border:1px solid var(--line)}
-  .grand span:first-child{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-  .grand .amt{font-family:var(--serif);font-size:30px;font-weight:600;color:#fff}
-  .gst-note{text-align:right;font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.3px}
-
-  .terms{margin-top:26px;break-inside:avoid}
-  .terms ul{margin:4px 0 0;padding-left:16px;font-size:10.5px;line-height:1.7;color:#a59e93}
-  .foot{margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:10.5px;color:var(--muted);break-inside:avoid}
-  .foot .contact{white-space:pre-line;line-height:1.6}
-  .sign{text-align:center;min-width:160px;margin-left:auto}
-  .sign .line{border-top:1px solid var(--line);margin-bottom:6px;height:34px}
-  .thanks{text-align:center;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold);margin-top:22px}
-
-  /* ---------- Edit affordances (screen only) ---------- */
-  .editing .ed{outline:1px dashed transparent;outline-offset:2px;border-radius:2px;min-width:20px;display:inline-block;cursor:text}
-  .editing .ed:hover{outline-color:rgba(201,169,110,.5)}
-  .editing .ed:focus{outline:1px solid var(--gold);background:rgba(201,169,110,.06)}
-  .editing .ed:empty::before{content:attr(data-ph);color:#5d574f;font-style:italic}
-  .editing .details .ed,.editing .contact.ed,.editing .brand-tag,.editing .title .veh,.editing .title .sub,.editing .brand-name{display:block}
-  .editing .item.nostrike .mrp{display:block;opacity:.6}
-  .ctl{font:500 11px var(--sans);color:var(--gold);background:transparent;border:1px dashed var(--line);border-radius:4px;
-    padding:4px 9px;cursor:pointer;margin-top:8px}
-  .ctl:hover{background:rgba(201,169,110,.1)}
-  .x{border:none;background:none;color:#7a5a5a;cursor:pointer;font-size:14px;padding:0 4px;line-height:1}
-  .x:hover{color:#e07a7a}
-  .item > .x{position:absolute;top:-9px;right:-9px;background:#1a1a1a;border:1px solid #3a2f2f;border-radius:50%;width:20px;height:20px;font-size:11px}
-  .ctls{display:flex;gap:6px;flex-wrap:wrap}
-  :not(.editing) > * .ctl, :not(.editing) > * .x{}
-  body:not(.editing) .ctl, body:not(.editing) .x{display:none}
-  body:not(.editing) .ed:empty{display:none}
+  #modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
+  #modal[hidden]{display:none}
+  #modal .box{background:#222;border:1px solid #444;border-radius:10px;padding:20px;max-width:380px;font-size:15px;line-height:1.5}
+  #modal p{margin:0 0 16px}
+  .mbtns{display:flex;justify-content:flex-end;gap:8px}
+  .mbtns button{font:inherit;padding:9px 16px;border-radius:6px;border:1px solid #444;background:#333;color:#eee;cursor:pointer}
+  .mbtns .yes{background:#fff;color:#000;border-color:#fff;font-weight:500}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#eee;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+  #toast.show{opacity:1}
 
   @media print{
     @page{size:A4;margin:0}
-    html,body{background:#000 !important}
-    .no-print,.ctl,.x{display:none !important}
-    #sheet{margin:0;width:auto;min-height:auto;box-shadow:none;background:#000}
-    #sheet::before{position:fixed;inset:6mm}
-    .ed{outline:none !important;background:none !important}
-    .ed:empty{display:none !important}
-    .item.nostrike .mrp{display:none !important}
-    .client > div:has(.ed:empty){display:none}
-    #sheet{padding:14mm 15mm 12mm}
-    .title{margin:20px 0 18px}
-    .terms{margin-top:18px}.thanks{margin-top:14px}.foot{margin-top:18px}
+    html,body{background:#000}
+    .no-print{display:none!important}
+    #wrap{padding:0}
+    #sheet{zoom:1!important;min-height:0}
   }
-
-  .client>div{min-width:0}
-  .top{align-items:center}
-  .top .title{margin:0}
-  .title{font-size:42px}
-  .title .sub{font-size:32px}
-  .client{grid-template-columns:1.4fr 1fr 1fr;row-gap:14px}
-  .rule-2{margin:16px 0 24px;opacity:.6}
-  body:not(.editing) .client>div:has(.ed:empty){display:none}
-  @media screen and (max-width:900px){ #sheet{zoom:.5;margin-top:12px} }
-  #modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}
-  #modal[hidden]{display:none}
-  #modal .box{background:#1b1b1b;border:1px solid var(--line);border-radius:10px;padding:20px;max-width:380px;font-size:14px;line-height:1.5}
-  #modal p{margin:0 0 16px}
-  .mbtns{display:flex;justify-content:flex-end;gap:8px}
-  .mbtns button{font:inherit;padding:9px 16px;border-radius:6px;border:1px solid #3a3a3a;background:#2a2a2a;color:#eee;cursor:pointer}
-  .mbtns .yes{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
-  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;border:1px solid var(--line);color:#eee;
-    padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
-  #toast.show{opacity:1}
 </style>
-<style id="page-size">@page{size:A4;margin:0}</style>
 </head>
 <body class="editing">
 
 <div class="toolbar no-print">
-  <div class="tb-title">Quotation Builder</div>
-  <button id="newBtn" title="Clear everything and start a new quotation">New quote</button>
-  <label>GST rate
-    <select id="gstMode" hidden><option value="incl">Included</option></select>
-    <input id="gstRate" type="number" min="0" step="0.5"> %
-  </label>
-  <button id="logoBtn" title="Add or remove a logo">Logo</button>
-  <input id="logoFile" type="file" accept="image/*" hidden>
+  <div class="tb-title">Quotation</div>
+  <button id="newBtn">New quote</button>
+  <label>GST <input id="gstRate" type="number" min="0" step="0.5"> %</label>
   <button id="editBtn">Preview</button>
-  <button id="copyBtn" title="Download this quote as its own HTML file to reopen and edit later">Save copy</button>
+  <button id="copyBtn" title="Download this quote as its own file to reopen and edit later">Save copy</button>
   <button id="imgBtn" class="primary">Share as image</button>
-  <button id="printBtn">Save as PDF</button>
+  <button id="pdfBtn">Save as PDF</button>
 </div>
 
-<main id="sheet"></main>
+<div id="wrap"><main id="sheet"></main></div>
 <div id="modal" class="no-print" hidden><div class="box"><p></p><div class="mbtns"><button data-no>Cancel</button><button data-yes class="yes">Yes</button></div></div></div>
 <div id="toast" class="no-print" role="status"></div>
 
 <div class="tip no-print">
-  <b>How to use:</b> click any text on the page to edit it. Prices total up automatically, and the strike-through regular price only shows when it's higher than the exclusive price.
-  Your work autosaves in this browser. Use <b>Save copy</b> to keep a separate, re-editable file for each customer.<br>
-  <b>To send on WhatsApp:</b> click <b>Share as image</b>. It saves a PNG you can attach in WhatsApp.<br>
-  <b>To make a PDF:</b> <span id="pdfTip">click <b>Save as PDF</b>, choose “Save as PDF” as the destination, set margins to “None” and tick <b>Background graphics</b>. Paper size: A4.</span>
+  <b>How to use:</b> tap any text to type. Use the + buttons to add services, sections or included items, and ✕ to remove one. The grand total is calculated automatically. If there is no regular price, only the price line is shown.<br>
+  <b>To send:</b> <b>Share as image</b> sends it on WhatsApp (on a computer it downloads a picture). <b>Save as PDF</b> downloads an A4 PDF. Your quote saves automatically in this browser.
 </div>
 
 <script id="initial-data" type="application/json"></script>
 <script>
 (function(){
-const KEY = 'quotation-builder-gst-v2';
-const sheet = document.getElementById('sheet');
+const KEY='quotation-gst-v3', GST_MODE='incl';
+const sheet=document.getElementById('sheet');
 
-const fmtDate = d => d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
-const quoteNo = () => { const d=new Date(); return 'EQ-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-01'; };
+const BLANK_ITEM=()=>({name:'',mrp:0,price:0,details:'',includesLabel:'The Package above Includes',includes:['']});
+const BLANK=()=>({vehicle:'',subtitle:'Exclusive Quotation',
+  sections:[{title:'Full Body Paint Protection Film',items:[BLANK_ITEM()]}],
+  gst:{mode:GST_MODE,rate:18},meta:{quoteNo:''},savedAt:0});
 
-const BASE = () => ({
-  brand:{name:'', tagline:'', logo:''},
-  meta:{quoteNo:quoteNo(), date:fmtDate(new Date()), validTill:fmtDate(addDays(new Date(),15)), customer:'', phone:'', advisor:''},
-  vehicle:'', subtitle:'Exclusive Quotation',
-  sections:[],
-  gst:{mode:'incl', rate:18},
-  terms:[
-    'All prices are in Indian Rupees. GST is shown separately and included in the grand total.',
-    'Quotation valid until the date mentioned above.',
-    'Warranty is subject to the manufacturer’s terms and periodic maintenance at our studio.',
-    '50% advance required to confirm the booking; balance on delivery.'
-  ],
-  contact:'',
-  thanks:'Thank you for choosing us to care for your vehicle.',
-  savedAt:0
-});
-const PPF = (name, mrp, price, details, includes) => ({
-  name, mrp, price, details, includesLabel:'The package above includes', includes
-});
-const BLANK_ITEM = () => ({name:'',mrp:0,price:0,details:'',includesLabel:'Includes',includes:['']});
-const PRESETS = {
-  blank(){ const s=BASE(); s.sections=[{title:'',items:[BLANK_ITEM()]}]; return s; }
-};
-
-/* ---------- Load state ---------- */
 let embedded=null, draft=null;
-try{ const t=document.getElementById('initial-data').textContent.trim(); if(t) embedded=JSON.parse(t); }catch(e){}
-try{ draft=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
-let state;
-if(embedded){
-  state = (draft && draft.meta && draft.meta.quoteNo===embedded.meta.quoteNo && (draft.savedAt||0)>(embedded.savedAt||0)) ? draft : embedded;
-}else state = draft || PRESETS.blank();
-if(state.brand && state.brand.name==='ESPERTO'){ state.brand.name=''; state.brand.tagline=''; }
-if(typeof state.contact==='string' && state.contact.startsWith('Esperto')) state.contact='';
-state.gst = state.gst||{rate:18}; state.gst.mode='incl';
-let editing = true;
+try{const t=document.getElementById('initial-data').textContent.trim(); if(t) embedded=JSON.parse(t);}catch(e){}
+try{draft=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+let state = embedded ? ((draft && (draft.savedAt||0)>(embedded.savedAt||0) && draft.copyId===embedded.copyId)?draft:embedded) : (draft||BLANK());
+state.gst=state.gst||{rate:18}; state.gst.mode=GST_MODE; if(state.gst.rate==null) state.gst.rate=18;
+state.subtitle = state.subtitle||'Exclusive Quotation';
+state.sections.forEach(s=>s.items.forEach(it=>{ if(!it.includesLabel||it.includesLabel==='Includes'||it.includesLabel==='The package above includes') it.includesLabel='The Package above Includes'; }));
+let editing=true;
 
-/* ---------- Helpers ---------- */
-const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const inr = n => (Math.round(Number(n)||0)).toLocaleString('en-IN');
-const parseNum = t => Number(String(t).replace(/[^\d.]/g,''))||0;
-function getPath(p){ return p.split('.').reduce((o,k)=>o?.[k], state); }
-function setPath(p,v){ const k=p.split('.'); let o=state; for(let i=0;i<k.length-1;i++) o=o[k[i]]; o[k[k.length-1]]=v; }
-function ed(path, cls='', o={}){
-  let v=getPath(path); if(o.num) v = v ? inr(v) : '';
-  return `<span class="ed ${cls}" ${editing?'contenteditable="true"':''} spellcheck="false" data-path="${path}"${o.num?' data-num="1"':''}${o.multi?' data-multi="1"':''} data-ph="${esc(o.ph||'')}">${esc(v)}</span>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>(Math.round(Number(n)||0)).toLocaleString('en-IN');
+const parseNum=t=>Number(String(t).replace(/[^\d.]/g,''))||0;
+const getPath=p=>p.split('.').reduce((o,k)=>o?.[k],state);
+function setPath(p,v){const k=p.split('.');let o=state;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v;}
+function ed(path,o={}){
+  let v=getPath(path); if(o.num) v=v?inr(v):'';
+  return `<span class="ed" ${editing?'contenteditable="true"':''} spellcheck="false" data-path="${path}"${o.num?' data-num="1"':''}${o.multi?' data-multi="1"':''} data-ph="${esc(o.ph||'')}">${esc(v)}</span>`;
 }
-const btn = (act,label,d={},cls='ctl') => `<button class="${cls}" data-act="${act}" ${Object.entries(d).map(([k,v])=>`data-${k}="${v}"`).join(' ')}>${label}</button>`;
+const btn=(act,label,d={},cls='ctl')=>`<button class="${cls}" data-act="${act}" ${Object.entries(d).map(([k,v])=>`data-${k}="${v}"`).join(' ')}>${label}</button>`;
 
-/* ---------- Render ---------- */
+function itemHTML(it,s,i){
+  const p=`sections.${s}.items.${i}`, mrp=Number(it.mrp)||0, price=Number(it.price)||0;
+  let lines;
+  if(editing){
+    lines=`<p class="b">${ed(p+'.name',{ph:'Product / service name'})} : Rs ${ed(p+'.mrp',{num:1,ph:'0'})}<span class="hint">MRP (optional)</span></p>
+      <p class="b">Exclusive Price: Rs ${ed(p+'.price',{num:1,ph:'0'})}</p>`;
+  }else if(mrp>price){
+    lines=`<p class="b">${esc(it.name)} : Rs ${inr(mrp)}</p><p class="b">Exclusive Price: Rs ${inr(price)}</p>`;
+  }else{
+    lines=`<p class="b">${esc(it.name)} : Rs ${inr(price)}</p>`;
+  }
+  const incs=it.includes.filter(t=>String(t).trim());
+  const incHTML = editing ? `
+    <div class="inc"><p class="b">${ed(p+'.includesLabel',{ph:'The Package above Includes'})} :</p>
+      <ul>${it.includes.map((t,k)=>`<li>${ed(`${p}.includes.${k}`,{ph:'Included item'})}${btn('delInclude','✕',{s,i,k},'x')}</li>`).join('')}</ul>
+      ${btn('addInclude','+ Included item',{s,i})}</div>`
+    : (incs.length?`<div class="inc"><p class="b">${esc(it.includesLabel)} :</p><ul>${incs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:'');
+  return `<div class="item">
+    ${lines}
+    ${editing||it.details.trim()?`<p class="r">${ed(p+'.details',{multi:1,ph:'Features and warranty (press Enter for a new line)'})}</p>`:''}
+    ${incHTML}
+    ${editing?btn('delItem','✕ Remove this service',{s,i}):''}
+  </div>`;
+}
+
 function render(){
-  document.body.classList.toggle('editing', editing);
-  const secs = state.sections.map((sec,s)=>`
-    <section class="section">
-      <div class="sec-head">${ed(`sections.${s}.title`,'sec-title',{ph:'Section title (e.g. Full Body Paint Protection Film)'})}${editing?btn('delSection','✕',{s},'x'):''}</div>
-      ${sec.items.map((it,i)=>{ const p=`sections.${s}.items.${i}`; return `
-      <article class="item" data-item="${s}.${i}">
-        ${editing?btn('delItem','✕',{s,i},'x'):''}
-        <div class="item-head">
-          <div class="item-name">${ed(p+'.name','',{ph:'Product / service name'})}</div>
-          <div class="prices">
-            <div class="mrp"><span class="lbl-sm">Regular</span>₹ ${ed(p+'.mrp','',{num:1,ph:'0'})}</div>
-            <div class="price"><span class="lbl-sm">Exclusive price</span>₹ ${ed(p+'.price','',{num:1,ph:'0'})}</div>
-          </div>
-        </div>
-        <div class="details">${ed(p+'.details','',{multi:1,ph:'Specifications, warranty… (Enter for a new line)'})}</div>
-        ${(it.includes.some(t=>String(t).trim())||editing)?`
-        <div class="incl">
-          ${it.includes.length||editing?`<div class="incl-lbl">${ed(p+'.includesLabel','',{ph:'Includes'})}</div>`:''}
-          <ul>${it.includes.map((t,k)=>`<li>${ed(`${p}.includes.${k}`,'',{ph:'Included item'})}${editing?btn('delInclude','✕',{s,i,k},'x'):''}</li>`).join('')}</ul>
-          ${editing?btn('addInclude','+ Included item',{s,i}):''}
-        </div>`:''}
-      </article>`;}).join('')}
-      ${editing?btn('addItem','+ Add item to this section',{s}):''}
+  document.body.classList.toggle('editing',editing);
+  const secs=state.sections.map((sec,s)=>`
+    <section class="sec">
+      <p class="h"><span class="u">${ed(`sections.${s}.title`,{ph:'Section title'})}</span> :${editing?btn('delSection','✕',{s},'x'):''}</p>
+      ${sec.items.map((it,i)=>itemHTML(it,s,i)).join('')}
+      ${editing?btn('addItem','+ Add service to this section',{s}):''}
     </section>`).join('');
-
-  sheet.innerHTML = `
-    <header class="top">
-      <h1 class="title">${ed('vehicle','veh',{ph:'Vehicle model'})}${ed('subtitle','sub',{ph:'Exclusive Quotation'})}</h1>
-      ${state.brand.logo?`<img class="logo" src="${state.brand.logo}" alt="">`:''}
-    </header>
-    <div class="rule"></div>
-    <section class="client">
-      <div><span class="lbl">Quote No.</span>${ed('meta.quoteNo')}</div>
-      <div><span class="lbl">Date</span>${ed('meta.date')}</div>
-      <div><span class="lbl">Valid till</span>${ed('meta.validTill')}</div>
-      <div><span class="lbl">Prepared for</span>${ed('meta.customer','',{ph:'Customer name'})}</div>
-      <div><span class="lbl">Contact</span>${ed('meta.phone','',{ph:'Phone number'})}</div>
-      <div><span class="lbl">Advisor</span>${ed('meta.advisor','',{ph:'Sales advisor'})}</div>
-    </section>
-    <div class="rule rule-2"></div>
+  sheet.innerHTML=`
+    <h1 class="t">${ed('vehicle',{ph:'Vehicle name'})}${editing||state.vehicle?': ':''}${ed('subtitle',{ph:'Exclusive Quotation'})}</h1>
     ${secs}
     ${editing?btn('addSection','+ Add section (e.g. Additional Services)'):''}
-    <section id="summary" class="summary"></section>
-    <section class="terms">
-      <span class="lbl">Terms &amp; notes</span>
-      <ul>${state.terms.map((t,k)=>`<li>${ed('terms.'+k,'',{ph:'Term or note'})}${editing?btn('delTerm','✕',{k},'x'):''}</li>`).join('')}</ul>
-      ${editing?btn('addTerm','+ Add term'):''}
-    </section>
-    <div class="thanks">${ed('thanks','',{ph:'Closing line'})}</div>`;
-  recalc();
-  document.getElementById('gstMode').value = state.gst.mode;
-  document.getElementById('gstRate').value = state.gst.rate;
-  document.getElementById('editBtn').textContent = editing ? 'Preview' : 'Edit';
-  document.title = `Quotation - ${state.vehicle||'Vehicle'}${state.meta.customer?' - '+state.meta.customer:''}`;
+    <div class="tot" id="tot"></div>`;
+  recalc(); fit();
+  document.title='Quotation - '+(state.vehicle||'Vehicle');
 }
-
 function recalc(){
-  let mrp=0, price=0;
-  state.sections.forEach((sec,s)=>sec.items.forEach((it,i)=>{
-    const p=Number(it.price)||0, m=Number(it.mrp)||0;
-    price+=p; mrp+= m>p ? m : p;
-    const el=sheet.querySelector(`[data-item="${s}.${i}"]`);
-    if(el) el.classList.toggle('nostrike', !(m>p));
-  }));
-  const save=mrp-price, incl=state.gst.mode==='incl', rate=Number(state.gst.rate)||0;
-  const gst=price*rate/100, grand=incl?price+gst:price;
-  document.getElementById('summary').innerHTML = `
-    ${save>0?`<div class="row"><span>Regular price</span><span class="strike">₹ ${inr(mrp)}</span></div>
-      <div class="row save"><span>Exclusive savings</span><span>− ₹ ${inr(save)}</span></div>`:''}
-    ${incl?`<div class="row"><span>Package total</span><span>₹ ${inr(price)}</span></div>
-      <div class="row"><span>GST @ ${rate}%</span><span>₹ ${inr(gst)}</span></div>`:''}
-    <div class="grand"><span>Grand Total</span><span class="amt">₹ ${inr(grand)}</span></div>
-    <div class="gst-note">${incl?`Inclusive of GST @ ${rate}%`:'All prices above are excluding GST'}</div>`;
+  let price=0; state.sections.forEach(s=>s.items.forEach(it=>price+=Number(it.price)||0));
+  const rate=Number(state.gst.rate)||0, gst=price*rate/100;
+  document.getElementById('tot').innerHTML = GST_MODE==='incl'
+    ? `<p class="b">Total :  ${inr(price)}</p><p class="b">GST @ ${rate}% :  ${inr(gst)}</p><p class="b">Grand Total :  ${inr(price+gst)}</p><p class="note">All Prices above are Including GST **</p>`
+    : `<p class="b">Grand Total :  ${inr(price)}</p><p class="note">All Prices above are Excluding GST **</p>`;
 }
+function fit(){ const z=Math.min(1,(window.innerWidth-12)/794); sheet.style.zoom = z<1 ? z : ''; }
+window.addEventListener('resize',fit);
 
 let saveT;
-function persist(){ clearTimeout(saveT); saveT=setTimeout(()=>{ state.savedAt=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} },300); }
+function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{state.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}},300);}
 
-/* ---------- Editing events ---------- */
-sheet.addEventListener('input', e=>{
+sheet.addEventListener('input',e=>{
   const el=e.target.closest('[data-path]'); if(!el) return;
-  const raw = el.dataset.multi ? el.innerText.replace(/\n{3,}/g,'\n\n') : el.innerText.replace(/\n/g,' ');
-  setPath(el.dataset.path, el.dataset.num ? parseNum(raw) : raw);
+  const raw=el.dataset.multi?el.innerText.replace(/\n{3,}/g,'\n\n'):el.innerText.replace(/\n/g,' ');
+  setPath(el.dataset.path, el.dataset.num?parseNum(raw):raw);
   if(el.dataset.num) recalc();
-  if(el.dataset.path==='vehicle'||el.dataset.path==='meta.customer') document.title=`Quotation - ${state.vehicle||'Vehicle'}${state.meta.customer?' - '+state.meta.customer:''}`;
   persist();
 });
-sheet.addEventListener('focusout', e=>{
-  const el=e.target.closest('[data-num]'); if(!el) return;
-  const v=getPath(el.dataset.path); el.textContent = v?inr(v):'';
-});
-sheet.addEventListener('keydown', e=>{
-  const el=e.target.closest('[data-path]');
-  if(el && e.key==='Enter' && !el.dataset.multi){ e.preventDefault(); el.blur(); }
-});
-sheet.addEventListener('paste', e=>{
-  if(!e.target.closest('[data-path]')) return;
-  e.preventDefault();
-  document.execCommand('insertText', false, (e.clipboardData||window.clipboardData).getData('text/plain'));
-});
-sheet.addEventListener('click', e=>{
+sheet.addEventListener('focusout',e=>{const el=e.target.closest('[data-num]'); if(!el) return; const v=getPath(el.dataset.path); el.textContent=v?inr(v):'';});
+sheet.addEventListener('keydown',e=>{const el=e.target.closest('[data-path]'); if(el&&e.key==='Enter'&&!el.dataset.multi){e.preventDefault();el.blur();}});
+sheet.addEventListener('paste',e=>{ if(!e.target.closest('[data-path]')) return; e.preventDefault();
+  document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));});
+sheet.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b) return;
   const {s,i,k}=b.dataset, S=state.sections;
-  const acts={
-    addSection:()=>S.push({title:'',items:[BLANK_ITEM()]}),
+  ({addSection:()=>S.push({title:'Additional Services',items:[BLANK_ITEM()]}),
     delSection:()=>S.splice(s,1),
     addItem:()=>S[s].items.push(BLANK_ITEM()),
     delItem:()=>S[s].items.splice(i,1),
     addInclude:()=>S[s].items[i].includes.push(''),
-    delInclude:()=>S[s].items[i].includes.splice(k,1),
-    addTerm:()=>state.terms.push(''),
-    delTerm:()=>state.terms.splice(k,1)
-  };
-  acts[b.dataset.act]?.(); persist(); render();
+    delInclude:()=>S[s].items[i].includes.splice(k,1)})[b.dataset.act]?.();
+  persist(); render();
 });
 
-/* ---------- Toolbar ---------- */
-const inArtifact = !!(window.claude && typeof window.claude.use==='function');
-let dlNS; // downloads namespace (artifact only)
-function toast(msg){
-  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),3500);
-}
-function ask(msg, yes='Yes'){
-  return new Promise(res=>{
-    const m=document.getElementById('modal');
-    m.querySelector('p').textContent=msg; m.querySelector('[data-yes]').textContent=yes;
-    m.hidden=false;
-    const done=v=>{ m.hidden=true; m.onclick=null; res(v); };
-    m.onclick=e=>{ if(e.target.closest('[data-yes]')) done(true); else if(e.target.closest('[data-no]')||e.target===m) done(false); };
-  });
-}
-async function saveFile(name, blob){
-  if(inArtifact){
-    if(dlNS===undefined) dlNS = await window.claude.use('downloads');
-    if(!dlNS){ toast('Downloads are not available in this view. Open the link on claude.ai while signed in.'); return; }
-    try{ await dlNS.save({filename:name, data:blob}); }
-    catch(e){ if(e && e.code!=='declined') toast(e.code==='host_unavailable'?'This app cannot save files. Open the link in a browser.':'Could not save the file. Please try again.'); }
-    return;
-  }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
-  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
-}
-function loadScript(src){
-  return new Promise((ok,fail)=>{ const sc=document.createElement('script'); sc.src=src;
-    sc.onload=ok; sc.onerror=()=>fail(new Error('Could not load a needed tool. Check the internet connection.'));
-    document.head.appendChild(sc); });
-}
+/* Toolbar */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3500);}
+function ask(msg,yes){return new Promise(res=>{const m=document.getElementById('modal');m.querySelector('p').textContent=msg;m.querySelector('[data-yes]').textContent=yes;m.hidden=false;
+  m.onclick=e=>{const y=e.target.closest('[data-yes]'),n=e.target.closest('[data-no]')||e.target===m; if(y||n){m.hidden=true;m.onclick=null;res(!!y);}};});}
+function fileBase(){return ('Quotation '+(state.vehicle||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim();}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+function loadScript(src){return new Promise((ok,fail)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>fail(new Error('Could not load. Check the internet connection.'));document.head.appendChild(sc);});}
 async function snapshot(){
   if(!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if(document.fonts) await document.fonts.ready;
-  return html2canvas(sheet,{scale:3,backgroundColor:'#000',useCORS:true,logging:false,windowWidth:1200});
+  return html2canvas(sheet,{scale:2,backgroundColor:'#000',logging:false,windowWidth:1000});
 }
-async function busy(btn, fn){
-  const label=btn.textContent; btn.textContent='Preparing…'; btn.disabled=true;
-  const was=editing; editing=false; render();
-  const z=sheet.style.zoom; sheet.style.zoom=1;
-  try{ await fn(); }catch(e){ toast(e.message||'Something went wrong. Please try again.'); }
-  sheet.style.zoom=z; editing=was; render(); btn.textContent=label; btn.disabled=false;
-}
-function fileBase(){
-  return ('Quotation '+(state.vehicle||'')+' '+(state.meta.customer||'')+' '+state.meta.quoteNo)
-    .replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim();
-}
+async function busy(b,fn){const l=b.textContent;b.textContent='Preparing…';b.disabled=true;const was=editing;editing=false;render();sheet.style.zoom='';
+  try{await fn();}catch(e){toast(e.message||'Something went wrong. Please try again.');}
+  editing=was;render();b.textContent=l;b.disabled=false;}
 
-document.getElementById('newBtn').addEventListener('click', async ()=>{
-  if(!await ask('Start a new blank quotation? The current one will be cleared. Use Save copy first if you want to keep it.','Start new')) return;
-  const keepBrand={...state.brand}, keepGst={...state.gst};
-  state=PRESETS.blank(); state.brand=keepBrand; state.gst=keepGst;
-  persist(); render();
+document.getElementById('newBtn').addEventListener('click',async()=>{
+  if(!await ask('Start a new blank quotation? The current one will be cleared.','Start new')) return;
+  const r=state.gst.rate; state=BLANK(); state.gst.rate=r; persist(); render();
 });
-document.getElementById('gstMode').addEventListener('change', e=>{ state.gst.mode=e.target.value; recalc(); persist(); });
-document.getElementById('gstRate').addEventListener('input', e=>{ state.gst.rate=Number(e.target.value)||0; recalc(); persist(); });
-document.getElementById('editBtn').addEventListener('click', ()=>{ editing=!editing; render(); });
+document.getElementById('editBtn').addEventListener('click',e=>{editing=!editing;render();e.currentTarget.textContent=editing?'Preview':'Edit';});
+const rateEl=document.getElementById('gstRate');
+if(rateEl){rateEl.value=state.gst.rate;rateEl.addEventListener('input',()=>{state.gst.rate=Number(rateEl.value)||0;recalc();persist();});}
 
-document.getElementById('printBtn').addEventListener('click', e=>{
-  const btn=e.currentTarget;
-  if(!inArtifact){
-    const was=editing; editing=false; render();
-    setTimeout(()=>{ window.print(); editing=was; render(); }, 80);
-    return;
+document.getElementById('imgBtn').addEventListener('click',e=>busy(e.currentTarget,async()=>{
+  const c=await snapshot(); const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const file=new File([blob],fileBase()+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[file]});}catch(err){}}
+  else download(file.name,blob);
+}));
+document.getElementById('pdfBtn').addEventListener('click',e=>busy(e.currentTarget,async()=>{
+  const c=await snapshot();
+  if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}), pageH=Math.round(c.width*297/210);
+  for(let y=0,n=0;y<c.height-4;y+=pageH,n++){
+    const part=document.createElement('canvas');part.width=c.width;part.height=pageH;
+    const g=part.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,part.width,part.height);g.drawImage(c,0,-y);
+    if(n)pdf.addPage(); pdf.addImage(part.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
   }
-  busy(btn, async ()=>{
-    const canvas=await snapshot();
-    if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    const {jsPDF}=window.jspdf, pdf=new jsPDF({unit:'mm',format:'a4'});
-    const pageH=Math.round(canvas.width*297/210);
-    for(let y=0, n=0; y<canvas.height-4; y+=pageH, n++){
-      const part=document.createElement('canvas'); part.width=canvas.width; part.height=pageH;
-      const c=part.getContext('2d'); c.fillStyle='#000'; c.fillRect(0,0,part.width,part.height);
-      c.drawImage(canvas,0,-y);
-      if(n) pdf.addPage();
-      pdf.addImage(part.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
-    }
-    await saveFile(fileBase()+'.pdf', pdf.output('blob'));
-  });
-});
-
-document.getElementById('imgBtn').addEventListener('click', e=>{
-  busy(e.currentTarget, async ()=>{
-    const canvas=await snapshot();
-    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const file=new File([blob], fileBase()+'.png', {type:'image/png'});
-    if(!inArtifact && navigator.canShare && navigator.canShare({files:[file]}) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
-      try{ await navigator.share({files:[file], title:'Quotation'}); }catch(err){}
-    }else await saveFile(file.name, blob);
-  });
-});
-
-const logoFile=document.getElementById('logoFile');
-document.getElementById('logoBtn').addEventListener('click', async ()=>{
-  if(state.brand.logo && await ask('Remove the current logo?','Remove')){ state.brand.logo=''; persist(); render(); return; }
-  logoFile.click();
-});
-logoFile.addEventListener('change', ()=>{
-  const f=logoFile.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=()=>{ state.brand.logo=r.result; persist(); render(); }; r.readAsDataURL(f); logoFile.value='';
-});
-document.getElementById('copyBtn').addEventListener('click', async ()=>{
-  state.savedAt=Date.now(); persist();
+  download(fileBase()+'.pdf',pdf.output('blob'));
+}));
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  state.savedAt=Date.now(); state.copyId=state.copyId||String(Date.now()); persist();
   const clone=document.documentElement.cloneNode(true);
-  clone.querySelector('#sheet').innerHTML='';
-  clone.querySelector('body').className='editing';
-  clone.querySelector('#modal').hidden=true;
+  clone.querySelector('#sheet').innerHTML=''; clone.querySelector('#sheet').removeAttribute('style');
+  clone.querySelector('body').className='editing'; clone.querySelector('#modal').hidden=true;
   clone.querySelector('#initial-data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
-  await saveFile(fileBase()+'.html', new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}));
+  download(fileBase()+'.html',new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}));
 });
-if(inArtifact) document.getElementById('pdfTip').textContent='Save as PDF downloads an A4 PDF of the quote, ready to send.';
 
 render();
 })();
